@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Story of Silk — New Year Vocabulary Lab</title>
+  <style>
+    :root {
+      --bg-dark: #09152b;
+      --bg-mid: #102542;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 215, 130, 0.28);
+      --gold: #f4c95d;
+      --gold-soft: #ffe8a3;
+      --red: #d94a56;
+      --green: #2fa36b;
+      --text: #f5f7fb;
+      --muted: #b8c7dc;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b3b6f 0%, var(--bg-mid) 40%, var(--bg-dark) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+      line-height: 1.5;
+    }
+
+    /* Animated falling snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.78);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(106vh) rotate(360deg);
+      }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    /* Header */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 26px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, rgba(217, 74, 86, 0.22), rgba(244, 201, 93, 0.14), rgba(47, 163, 107, 0.18));
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(244, 201, 93, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(244, 201, 93, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .hero-header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+    }
+
+    .progress-bar {
+      width: 220px;
+      max-width: 80vw;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      transition: width 0.35s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--red), #b53440);
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(217, 74, 86, 0.45);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reading Text Card */
+    .reading-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .reading-header {
+      border-bottom: 1px solid rgba(255, 215, 130, 0.25);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .reading-header h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .reading-subtitle {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .reading-tip {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(47, 163, 107, 0.2);
+      border: 1px solid rgba(47, 163, 107, 0.55);
+      color: #d7f8e6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .reading-body p {
+      margin-bottom: 18px;
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: #eef3fa;
+    }
+
+    .reading-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .vocab-hl {
+      display: inline;
+      background: rgba(244, 201, 93, 0.22);
+      color: var(--gold-soft);
+      border: 1px solid rgba(244, 201, 93, 0.65);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .vocab-hl:hover {
+      background: var(--gold);
+      color: #0f2038;
+      box-shadow: 0 0 12px rgba(244, 201, 93, 0.55);
+    }
+
+    /* 3D Flip Flashcard */
+    .flashcard-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scene {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 290px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.2, 0.85, 0.4, 1.275);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .face-front {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(16, 37, 66, 0.88));
+    }
+
+    .face-back {
+      background: linear-gradient(145deg, rgba(47, 163, 107, 0.24), rgba(16, 37, 66, 0.94));
+      transform: rotateY(180deg);
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .card-num {
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .card-word {
+      font-size: clamp(1.7rem, 3.8vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .card-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .back-block {
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .back-label {
+      color: var(--gold);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .back-text {
+      font-size: 1.04rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    button.btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold);
+    }
+
+    button.btn-gold {
+      background: linear-gradient(135deg, #f4c95d, #d99d26);
+      color: #142033;
+      border: none;
+    }
+
+    button.btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    button.btn-green {
+      background: linear-gradient(135deg, #2fa36b, #207d50);
+      color: #fff;
+      border: none;
+    }
+
+    /* All 15 Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .mini-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .mini-card h3 {
+      color: var(--gold-soft);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    /* Exercises */
+    .exercise-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .exercise-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .exercise-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: rgba(9, 21, 43, 0.55);
+      border-radius: 12px;
+      border: 1px dashed var(--card-border);
+    }
+
+    .chip {
+      background: rgba(244, 201, 93, 0.16);
+      color: var(--gold-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid rgba(244, 201, 93, 0.35);
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .q-item.correct {
+      border-color: var(--green);
+      background: rgba(47, 163, 107, 0.2);
+    }
+
+    .q-item.wrong {
+      border-color: var(--red);
+      background: rgba(217, 74, 86, 0.2);
+    }
+
+    select, input[type="text"], textarea {
+      background: rgba(9, 21, 43, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    input[type="text"] {
+      width: 150px;
+      max-width: 100%;
+      margin: 4px 4px 0 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      margin-top: 8px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .opt-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 6px;
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .opt-btn.selected {
+      background: var(--gold);
+      color: #102542;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .ex-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-msg {
+      font-weight: 700;
+      color: var(--gold-soft);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .reading-card, .exercise-card {
+        padding: 20px 16px;
+      }
+      .face {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Snowflakes Background -->
+  <div class="snow-container" id="snow" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Header with Progress Bar -->
+    <header class="hero-header">
+      <div class="badge">❄️ New Year Edition • Low B1 Vocabulary</div>
+      <h1>✨ The Story of Silk — New Year Vocabulary Lab</h1>
+      <p>Read the full story, click highlighted words to open 3D flashcards with synonyms &amp; chunks, and complete 7 interactive exercises.</p>
+      <div class="progress-wrap">
+        <span>Cards learned: <strong id="learnedCount">0</strong> / 15</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Main Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tab-reading" onclick="switchTab('reading')">📖 Reading Text</button>
+      <button class="tab-btn" id="tab-flashcards" onclick="switchTab('flashcards')">🎄 Flashcards (15)</button>
+      <button class="tab-btn" id="tab-exercises" onclick="switchTab('exercises')">🎁 Practice Exercises (1–7)</button>
+    </nav>
+
+    <!-- TAB 1: READING TEXT (Active by Default) -->
+    <section id="reading" class="section active">
+      <article class="reading-card">
+        <div class="reading-header">
+          <h2>The story of silk</h2>
+          <p class="reading-subtitle">The history of the world’s most luxurious fabric, from ancient China to the present day</p>
+          <span class="reading-tip">💡 Tip: Click any gold highlighted word to jump straight to its flashcard!</span>
+        </div>
+        <div class="reading-body">
+          <p>Silk is a fine, smooth material produced from the cocoons – soft protective shells – that are made by mulberry silkworms (insect larvae). Legend has it that it was Lei Tzu, wife of the Yellow Emperor, ruler of China in about 3000 BC, who discovered silkworms. One account of the story goes that as she was taking a walk in her husband’s gardens, she discovered that silkworms were responsible for the destruction of several mulberry trees. She collected a number of cocoons and sat down to have a rest. It just so happened that while she was sipping some tea, one of the cocoons that she had collected landed in the hot tea and started to <button type="button" class="vocab-hl" onclick="openCard(0)">unravel</button> into a fine thread. Lei Tzu found that she could wind this thread around her fingers. Subsequently, she persuaded her husband to allow her to <button type="button" class="vocab-hl" onclick="openCard(1)">rear</button> silkworms on a grove of mulberry trees. She also <button type="button" class="vocab-hl" onclick="openCard(2)">devised</button> a special reel to draw the fibres from the cocoon into a single thread so that they would be strong enough to be <button type="button" class="vocab-hl" onclick="openCard(3)">woven</button> into fabric. While it is unknown just how much of this is true, it is certainly known that silk cultivation has existed in China for several millennia.</p>
+
+          <p>Originally, silkworm farming was <button type="button" class="vocab-hl" onclick="openCard(4)">solely restricted to</button> women, and it was they who were responsible for the growing, harvesting and weaving. Silk quickly grew into a symbol of status, and originally, only royalty were <button type="button" class="vocab-hl" onclick="openCard(5)">entitled to</button> have clothes made of silk. The rules were gradually relaxed over the years until finally during the Qing Dynasty (1644—1911 AD), even <button type="button" class="vocab-hl" onclick="openCard(6)">peasants</button>, the lowest caste, were also <button type="button" class="vocab-hl" onclick="openCard(5)">entitled to</button> wear silk. Sometime during the Han Dynasty (206 BC-220 AD), silk was so prized that it was also used as a <button type="button" class="vocab-hl" onclick="openCard(7)">unit of currency</button>. Government officials were paid their salary in silk, and farmers paid their taxes in grain and silk. Silk was also used as diplomatic gifts by the emperor. Fishing lines, bowstrings, musical instruments and paper were all made using silk. The earliest indication of silk paper being used was discovered in the tomb of a noble who is estimated to have died around 168 AD.</p>
+
+          <p>Demand for this exotic fabric eventually created the <button type="button" class="vocab-hl" onclick="openCard(8)">lucrative</button> trade route now known as the Silk Road, taking silk westward and bringing gold, silver and wool to the East. It was named the Silk Road after its most precious <button type="button" class="vocab-hl" onclick="openCard(9)">commodity</button>, which was considered to be worth more than gold. The Silk Road stretched over 6,000 kilometres from Eastern China to the Mediterranean Sea, following the Great Wall of China, climbing the Pamir mountain range, crossing modern-day Afghanistan and going on to the Middle East, with a major trading market in Damascus. From there, the <button type="button" class="vocab-hl" onclick="openCard(10)">merchandise</button> was shipped across the Mediterranean Sea. Few merchants travelled the entire route; goods were handled mostly by a series of <button type="button" class="vocab-hl" onclick="openCard(11)">middlemen</button>.</p>
+
+          <p>With the mulberry silkworm being native to China, the country was the world’s sole producer of silk for many hundreds of years. The secret of silk-making eventually reached the rest of the world via the Byzantine Empire, which ruled over the Mediterranean region of southern Europe, North Africa and the Middle East during the period 330—1453 AD. According to another legend, monks working for the Byzantine emperor Justinian <button type="button" class="vocab-hl" onclick="openCard(12)">smuggled</button> silkworm eggs to Constantinople (Istanbul in modern-day Turkey) in 550 AD, <button type="button" class="vocab-hl" onclick="openCard(13)">concealed</button> inside hollow bamboo walking canes. The Byzantines were as secretive as the Chinese, however, and for many centuries the weaving and trading of silk fabric was a strict imperial monopoly. Then in the seventh century, the Arabs conquered Persia, capturing their magnificent silks in the process.</p>
+
+          <p>Silk production thus spread through Africa, Sicily and Spain as the Arabs swept through these lands. Andalusia in southern Spain was Europe’s main silk-producing centre in the tenth century. By the thirteenth century, however, Italy had become Europe’s leader in silk production and export. Venetian merchants traded extensively in silk and encouraged silk growers to settle in Italy. Even now, silk processed in the province of Como in northern Italy enjoys an esteemed reputation.</p>
+
+          <p>The nineteenth century and industrialisation saw the downfall of the European silk industry. Cheaper Japanese silk, trade in which was greatly facilitated by the opening of the Suez Canal, was one of the many factors driving the trend. Then in the twentieth century, new manmade fibres, such as nylon, started to be used in what had traditionally been silk products, such as stockings and parachutes. The two world wars, which interrupted the supply of raw material from Japan, also <button type="button" class="vocab-hl" onclick="openCard(14)">stifled</button> the European silk industry. After the Second World War, Japan’s silk production was restored, with improved production and quality of raw silk. Japan was to remain the world’s biggest producer of raw silk, and practically the only major exporter of raw silk, until the 1970s. However, in more recent decades, China has gradually recaptured its position as the world’s biggest producer and exporter of raw silk and silk yarn. Today, around 125,000 metric tons of silk are produced in the world, and almost two thirds of that production takes place in China.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS (15) -->
+    <section id="flashcards" class="section">
+      <div class="flashcard-controls">
+        <span style="color: var(--gold-soft); font-weight: 600;">Click the card to flip it</span>
+        <button type="button" class="btn" id="toggleViewBtn" onclick="toggleGridView()">Show All 15 Cards</button>
+      </div>
+
+      <!-- Single 3D Flip Card View -->
+      <div id="singleCardView">
+        <div class="scene">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="face face-front">
+              <div class="card-num" id="cardNum">Card 1 of 15</div>
+              <div class="card-word" id="cardWord">to unravel</div>
+              <div class="card-hint">Tap to see synonyms, collocations &amp; chunks ✨</div>
+            </div>
+            <div class="face face-back">
+              <div class="card-num" id="cardNumBack">Card 1 of 15</div>
+              <div class="back-block">
+                <div class="back-label">Synonyms</div>
+                <div class="back-text" id="cardSyn"></div>
+              </div>
+              <div class="back-block">
+                <div class="back-label">Useful Collocations &amp; Chunks</div>
+                <div class="back-text" id="cardChunks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="prevCard()">← Previous</button>
+          <button type="button" class="btn btn-green" id="markBtn" onclick="toggleLearned()">✓ Mark as Learned</button>
+          <button type="button" class="btn btn-gold" onclick="flipCard()">Flip Card</button>
+          <button type="button" class="btn" onclick="nextCard()">Next →</button>
+        </div>
+      </div>
+
+      <!-- Grid View for All 15 Cards -->
+      <div id="gridCardView" class="cards-grid" style="display: none;"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE EXERCISES (1–7) -->
+    <section id="exercises" class="section">
+      <!-- Exercise 1: Synonym Match -->
+      <div class="exercise-card" id="ex1">
+        <h2>Exercise 1: Synonym Match</h2>
+        <p class="exercise-desc">Match each word on the left with its closest synonym on the right.</p>
+        <div class="q-list" id="ex1List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx1()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex1')">Reset</button>
+          <span class="score-msg" id="ex1Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 2: Complete the Chunks -->
+      <div class="exercise-card" id="ex2">
+        <h2>Exercise 2: Complete the Chunks</h2>
+        <p class="exercise-desc">Type the correct word from the word bank to complete each natural English chunk.</p>
+        <div class="word-bank">
+          <span class="chip">route</span>
+          <span class="chip">refund</span>
+          <span class="chip">border</span>
+          <span class="chip">fabric</span>
+          <span class="chip">currency</span>
+          <span class="chip">creativity</span>
+        </div>
+        <div class="q-list" id="ex2List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx2()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex2')">Reset</button>
+          <span class="score-msg" id="ex2Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 3: Odd One Out -->
+      <div class="exercise-card" id="ex3">
+        <h2>Exercise 3: Odd One Out</h2>
+        <p class="exercise-desc">Click the word that is <strong>NOT</strong> a synonym or does <strong>NOT</strong> collocate naturally with the bold word.</p>
+        <div class="q-list" id="ex3List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx3()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex3')">Reset</button>
+          <span class="score-msg" id="ex3Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 4: Replace with a Synonym -->
+      <div class="exercise-card" id="ex4">
+        <h2>Exercise 4: Replace with a Synonym</h2>
+        <p class="exercise-desc">Replace the bold word or phrase with the matching vocabulary word from the bank.</p>
+        <div class="word-bank">
+          <span class="chip">unravel</span>
+          <span class="chip">rear</span>
+          <span class="chip">devise</span>
+          <span class="chip">lucrative</span>
+          <span class="chip">concealed</span>
+          <span class="chip">stifle</span>
+        </div>
+        <div class="q-list" id="ex4List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx4()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex4')">Reset</button>
+          <span class="score-msg" id="ex4Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 5: Choose the Best Option -->
+      <div class="exercise-card" id="ex5">
+        <h2>Exercise 5: Choose the Best Option</h2>
+        <p class="exercise-desc">Click the correct word to complete each natural English chunk.</p>
+        <div class="q-list" id="ex5List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx5()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex5')">Reset</button>
+          <span class="score-msg" id="ex5Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 6: Build the Collocation -->
+      <div class="exercise-card" id="ex6">
+        <h2>Exercise 6: Build the Collocation</h2>
+        <p class="exercise-desc">Match the beginning of each sentence with the correct ending.</p>
+        <div class="q-list" id="ex6List"></div>
+        <div class="ex-footer">
+          <button type="button" class="btn btn-gold" onclick="checkEx6()">Check Answers</button>
+          <button type="button" class="btn" onclick="resetEx('ex6')">Reset</button>
+          <span class="score-msg" id="ex6Score"></span>
+        </div>
+      </div>
+
+      <!-- Exercise 7: Personal Context -->
+      <div class="exercise-card" id="ex7">
+        <h2>Exercise 7: Personal Context (Speaking &amp; Writing)</h2>
+        <p class="exercise-desc">Write short answers using the <strong>bold</strong> chunks. Great for speaking or writing practice!</p>
+        <div class="q-list">
+          <div class="q-item">
+            1. What is a <strong>lucrative job</strong> in your country today?
+            <textarea placeholder="Write your answer using 'lucrative job'..."></textarea>
+          </div>
+          <div class="q-item">
+            2. Would you like to buy a handmade carpet <strong>woven by hand</strong>, or do you prefer modern factory designs? Why?
+            <textarea placeholder="Write your answer using 'woven by hand'..."></textarea>
+          </div>
+          <div class="q-item">
+            3. If you could <strong>devise a new tool</strong> to help students learn English, what would it do?
+            <textarea placeholder="Write your answer using 'devise a new tool'..."></textarea>
+          </div>
+          <div class="q-item">
+            4. Do you think school rules <strong>stifle creativity</strong>, or do they help students focus?
+            <textarea placeholder="Write your answer using 'stifle creativity'..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ❄️ Happy New Year &amp; Happy Learning! • Based on "The Story of Silk" (Low B1)
+    </footer>
+  </div>
+
+  <script>
+    // Generate subtle falling snowflakes
+    function initSnow() {
+      const snowContainer = document.getElementById('snow');
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 40; i++) {
+        const f = document.createElement('div');
+        f.className = 'snowflake';
+        f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        f.style.left = Math.random() * 100 + 'vw';
+        f.style.fontSize = (Math.random() * 14 + 8) + 'px';
+        f.style.opacity = (Math.random() * 0.65 + 0.2).toFixed(2);
+        f.style.animationDuration = (Math.random() * 8 + 7).toFixed(1) + 's';
+        f.style.animationDelay = (Math.random() * 8).toFixed(1) + 's';
+        snowContainer.appendChild(f);
+      }
+    }
+
+    // Exact 15 flashcards data (Synonyms & Collocations/Chunks only)
+    const cards = [
+      { word: "to unravel", syn: "come apart, untangle, undo", chunks: "unravel into a thread • start to unravel • a sweater unravels" },
+      { word: "to rear (silkworms)", syn: "raise, breed, keep", chunks: "rear silkworms • rear animals / cattle • rear a family" },
+      { word: "to devise", syn: "invent, create, design", chunks: "devise a special tool / reel • devise a plan • devise a new method" },
+      { word: "to weave (wove / woven)", syn: "knit, interlace, braid", chunks: "weave into fabric • weave a basket / carpet • woven by hand" },
+      { word: "solely restricted to", syn: "limited only to, exclusive to", chunks: "be solely restricted to (women/members) • strictly restricted to" },
+      { word: "to be entitled to", syn: "have the right to, be allowed to", chunks: "be entitled to wear / have • be entitled to a refund / discount" },
+      { word: "peasant", syn: "poor farmer, villager, labourer", chunks: "poor peasant • peasant family • peasant life • even peasants" },
+      { word: "unit of currency", syn: "form of money, cash", chunks: "used as a unit of currency • local / national currency • foreign currency" },
+      { word: "lucrative", syn: "profitable, well-paid, money-making", chunks: "a lucrative trade route • a lucrative business • a lucrative job / deal" },
+      { word: "commodity", syn: "product, item, resource", chunks: "precious commodity • valuable commodity • basic commodities" },
+      { word: "merchandise", syn: "goods, stock, products", chunks: "ship / sell merchandise • official merchandise • high-quality merchandise" },
+      { word: "middlemen", syn: "traders, dealers, brokers", chunks: "a series of middlemen • cut out the middleman • sell through middlemen" },
+      { word: "to smuggle", syn: "sneak, traffic, import illegally", chunks: "smuggle goods / eggs into (a country) • smuggle across the border" },
+      { word: "concealed", syn: "hidden, secret, covered", chunks: "concealed inside (a cane/bag) • concealed weapon • stay concealed" },
+      { word: "to stifle", syn: "stop, block, slow down, suppress", chunks: "stifle an industry • stifle growth / creativity • stifle innovation" }
+    ];
+
+    let currentIdx = 0;
+    const learned = new Set();
+    let gridMode = false;
+
+    // Tab navigation
+    function switchTab(id) {
+      document.querySelectorAll('.section').forEach(function (s) {
+        s.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      const activeBtn = document.getElementById('tab-' + id);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Open a specific flashcard from the Reading Text or Grid View
+    function openCard(index) {
+      currentIdx = index;
+      gridMode = false;
+      document.getElementById('singleCardView').style.display = 'block';
+      document.getElementById('gridCardView').style.display = 'none';
+      document.getElementById('toggleViewBtn').textContent = 'Show All 15 Cards';
+      updateCard();
+      switchTab('flashcards');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update Single 3D Flashcard
+    function updateCard() {
+      const c = cards[currentIdx];
+      document.getElementById('cardNum').textContent = 'Card ' + (currentIdx + 1) + ' of ' + cards.length;
+      document.getElementById('cardNumBack').textContent = 'Card ' + (currentIdx + 1) + ' of ' + cards.length;
+      document.getElementById('cardWord').textContent = c.word;
+      document.getElementById('cardSyn').textContent = c.syn;
+      document.getElementById('cardChunks').textContent = c.chunks;
+      document.getElementById('flashcard').classList.remove('flipped');
+      document.getElementById('markBtn').textContent = learned.has(currentIdx) ? '★ Learned!' : '✓ Mark as Learned';
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      currentIdx = (currentIdx + 1) % cards.length;
+      updateCard();
+    }
+
+    function prevCard() {
+      currentIdx = (currentIdx - 1 + cards.length) % cards.length;
+      updateCard();
+    }
+
+    function toggleLearned() {
+      if (learned.has(currentIdx)) learned.delete(currentIdx);
+      else learned.add(currentIdx);
+      document.getElementById('learnedCount').textContent = learned.size;
+      document.getElementById('progressFill').style.width = ((learned.size / cards.length) * 100) + '%';
+      updateCard();
+    }
+
+    function toggleGridView() {
+      gridMode = !gridMode;
+      document.getElementById('singleCardView').style.display = gridMode ? 'none' : 'block';
+      document.getElementById('gridCardView').style.display = gridMode ? 'grid' : 'none';
+      document.getElementById('toggleViewBtn').textContent = gridMode ? 'Show Single Flashcard' : 'Show All 15 Cards';
+    }
+
+    function renderGrid() {
+      const g = document.getElementById('gridCardView');
+      g.innerHTML = cards.map(function (c, i) {
+        return (
+          '<div class="mini-card" onclick="openCard(' + i + ')">' +
+          '<div class="card-num" style="margin-bottom:6px;">#' + (i + 1) + '</div>' +
+          '<h3>' + c.word + '</h3>' +
+          '<p><strong style="color:var(--gold);">Synonyms:</strong> ' + c.syn + '</p>' +
+          '<p><strong style="color:var(--gold);">Chunks:</strong> ' + c.chunks + '</p>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // Exercise 1: Synonym Match
+    const ex1Data = [
+      { word: "lucrative", ans: "profitable" },
+      { word: "concealed", ans: "hidden" },
+      { word: "to devise", ans: "to invent / design" },
+      { word: "to stifle", ans: "to suppress / slow down" },
+      { word: "commodity", ans: "a product / resource" },
+      { word: "to rear", ans: "to breed / raise" }
+    ];
+    const ex1Opts = ["to breed / raise", "profitable", "to suppress / slow down", "hidden", "a product / resource", "to invent / design"];
+
+    function renderEx1() {
+      document.getElementById('ex1List').innerHTML = ex1Data.map(function (q, i) {
+        const optsHtml = ex1Opts.map(function (o) {
+          return '<option value="' + o + '">' + o + '</option>';
+        }).join('');
+        return (
+          '<div class="q-item" id="ex1q' + i + '">' +
+          '<strong>' + (i + 1) + '. ' + q.word + '</strong> → ' +
+          '<select id="ex1s' + i + '"><option value="">-- Choose synonym --</option>' + optsHtml + '</select>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx1() {
+      let score = 0;
+      ex1Data.forEach(function (q, i) {
+        const val = document.getElementById('ex1s' + i).value;
+        const el = document.getElementById('ex1q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex1Score').textContent = 'Score: ' + score + ' / ' + ex1Data.length + ' 🎉';
+    }
+
+    // Exercise 2: Complete the Chunks
+    const ex2Data = [
+      { text: "woven into", ans: "fabric" },
+      { text: "used as a unit of", ans: "currency" },
+      { text: "a lucrative trade", ans: "route" },
+      { text: "be entitled to a", ans: "refund" },
+      { text: "smuggle goods across the", ans: "border" },
+      { text: "stifle", ans: "creativity" }
+    ];
+
+    function renderEx2() {
+      document.getElementById('ex2List').innerHTML = ex2Data.map(function (q, i) {
+        return (
+          '<div class="q-item" id="ex2q' + i + '">' +
+          (i + 1) + '. ' + q.text + ' <input type="text" id="ex2i' + i + '" placeholder="..." />' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx2() {
+      let score = 0;
+      ex2Data.forEach(function (q, i) {
+        const val = document.getElementById('ex2i' + i).value.trim().toLowerCase();
+        const el = document.getElementById('ex2q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex2Score').textContent = 'Score: ' + score + ' / ' + ex2Data.length + ' 🎉';
+    }
+
+    // Exercise 3: Odd One Out
+    const ex3Data = [
+      { word: "to unravel", opts: ["come apart", "untangle", "build"], ans: "build" },
+      { word: "merchandise", opts: ["goods", "stock", "farmer"], ans: "farmer" },
+      { word: "peasant", opts: ["poor farmer", "villager", "king"], ans: "king" },
+      { word: "middlemen", opts: ["brokers", "dealers", "customers"], ans: "customers" }
+    ];
+
+    function selectOpt(prefix, i, val, btn) {
+      const parent = document.getElementById(prefix + 'q' + i);
+      parent.dataset.val = val;
+      parent.querySelectorAll('.opt-btn').forEach(function (b) {
+        b.classList.remove('selected');
+      });
+      btn.classList.add('selected');
+    }
+
+    function renderEx3() {
+      document.getElementById('ex3List').innerHTML = ex3Data.map(function (q, i) {
+        const btnsHtml = q.opts.map(function (o) {
+          return '<button type="button" class="opt-btn" onclick="selectOpt(\'ex3\', ' + i + ', \'' + o + '\', this)">' + o + '</button>';
+        }).join('');
+        return (
+          '<div class="q-item" id="ex3q' + i + '" data-val="">' +
+          '<strong>' + (i + 1) + '. ' + q.word + ':</strong> ' +
+          '<span class="opt-group">' + btnsHtml + '</span>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx3() {
+      let score = 0;
+      ex3Data.forEach(function (q, i) {
+        const el = document.getElementById('ex3q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (el.dataset.val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex3Score').textContent = 'Score: ' + score + ' / ' + ex3Data.length + ' 🎉';
+    }
+
+    // Exercise 4: Replace with a Synonym
+    const ex4Data = [
+      { pre: "The monks kept the eggs ", bold: "hidden", post: " inside hollow bamboo sticks.", ans: "concealed" },
+      { pre: "High taxes can ", bold: "slow down", post: " the growth of a new industry.", ans: "stifle" },
+      { pre: "She managed to ", bold: "invent", post: " a special tool to pull the silk threads.", ans: "devise" },
+      { pre: "The Silk Road became a very ", bold: "profitable", post: " trade route for centuries.", ans: "lucrative" },
+      { pre: "The thread in the hot tea started to ", bold: "come apart", post: ".", ans: "unravel" },
+      { pre: "In the past, only Chinese farmers knew how to ", bold: "raise", post: " silkworms.", ans: "rear" }
+    ];
+
+    function renderEx4() {
+      document.getElementById('ex4List').innerHTML = ex4Data.map(function (q, i) {
+        return (
+          '<div class="q-item" id="ex4q' + i + '">' +
+          (i + 1) + '. ' + q.pre + '<strong>' + q.bold + '</strong>' + q.post + '<br/>' +
+          '→ Replace with: <input type="text" id="ex4i' + i + '" placeholder="..." />' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx4() {
+      let score = 0;
+      ex4Data.forEach(function (q, i) {
+        const val = document.getElementById('ex4i' + i).value.trim().toLowerCase();
+        const el = document.getElementById('ex4q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex4Score').textContent = 'Score: ' + score + ' / ' + ex4Data.length + ' 🎉';
+    }
+
+    // Exercise 5: Choose the Best Option
+    const ex5Data = [
+      { pre: "In the past, silk was used as a", post: "of currency.", opts: ["unit", "piece", "part"], ans: "unit" },
+      { pre: "Only the royal family were", post: "to wear silk clothes.", opts: ["allowed", "entitled", "restricted"], ans: "entitled" },
+      { pre: "The factory makes high-quality", post: "for export.", opts: ["merchandise", "peasant", "middleman"], ans: "merchandise" },
+      { pre: "Small farmers prefer to", post: "the middleman.", opts: ["cut out", "take off", "put away"], ans: "cut out" },
+      { pre: "Silk farming was", post: "restricted to women.", opts: ["solely", "freely", "easily"], ans: "solely" },
+      { pre: "They tried to", post: "rare plants across the border.", opts: ["smuggle", "weave", "rear"], ans: "smuggle" }
+    ];
+
+    function renderEx5() {
+      document.getElementById('ex5List').innerHTML = ex5Data.map(function (q, i) {
+        const btnsHtml = q.opts.map(function (o) {
+          return '<button type="button" class="opt-btn" onclick="selectOpt(\'ex5\', ' + i + ', \'' + o + '\', this)">' + o + '</button>';
+        }).join('');
+        return (
+          '<div class="q-item" id="ex5q' + i + '" data-val="">' +
+          (i + 1) + '. ' + q.pre + ' <span class="opt-group">' + btnsHtml + '</span> ' + q.post +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx5() {
+      let score = 0;
+      ex5Data.forEach(function (q, i) {
+        const el = document.getElementById('ex5q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (el.dataset.val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex5Score').textContent = 'Score: ' + score + ' / ' + ex5Data.length + ' 🎉';
+    }
+
+    // Exercise 6: Build the Collocation
+    const ex6Data = [
+      { start: "Silk is a precious commodity...", ans: "...that was worth more than gold." },
+      { start: "Before modern machines, carpets were woven...", ans: "...by hand using natural wool." },
+      { start: "He grew up in a poor peasant...", ans: "...family in a small mountain village." },
+      { start: "This club is strictly restricted...", ans: "...to members over the age of 18." },
+      { start: "The company is trying to devise...", ans: "...a new method for recycling plastic." }
+    ];
+    const ex6Opts = [
+      "...to members over the age of 18.",
+      "...a new method for recycling plastic.",
+      "...that was worth more than gold.",
+      "...family in a small mountain village.",
+      "...by hand using natural wool."
+    ];
+
+    function renderEx6() {
+      document.getElementById('ex6List').innerHTML = ex6Data.map(function (q, i) {
+        const optsHtml = ex6Opts.map(function (o) {
+          return '<option value="' + o + '">' + o + '</option>';
+        }).join('');
+        return (
+          '<div class="q-item" id="ex6q' + i + '">' +
+          '<strong>' + (i + 1) + '. ' + q.start + '</strong><br/>' +
+          '<select id="ex6s' + i + '" style="margin-top:6px; max-width:100%;"><option value="">-- Choose ending --</option>' + optsHtml + '</select>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function checkEx6() {
+      let score = 0;
+      ex6Data.forEach(function (q, i) {
+        const val = document.getElementById('ex6s' + i).value;
+        const el = document.getElementById('ex6q' + i);
+        el.classList.remove('correct', 'wrong');
+        if (val === q.ans) { score++; el.classList.add('correct'); }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('ex6Score').textContent = 'Score: ' + score + ' / ' + ex6Data.length + ' 🎉';
+    }
+
+    // Reset any exercise
+    function resetEx(id) {
+      document.getElementById(id + 'Score').textContent = '';
+      if (id === 'ex1') renderEx1();
+      if (id === 'ex2') renderEx2();
+      if (id === 'ex3') renderEx3();
+      if (id === 'ex4') renderEx4();
+      if (id === 'ex5') renderEx5();
+      if (id === 'ex6') renderEx6();
+    }
+
+    // Initialize everything on window load
+    window.onload = function () {
+      initSnow();
+      updateCard();
+      renderGrid();
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+      renderEx5();
+      renderEx6();
+    };
+  </script>
+</body>
+</html>
